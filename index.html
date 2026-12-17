@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>腕の関節角度メーター</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>腕の関節角度メーター</h1>
+  <p class="lead">カメラに映った腕の、肘・肩・手首の角度をリアルタイムで測ります。映像はブラウザの中だけで処理され、どこにも送信されません。</p>
+</header>
+
+<main>
+  <section class="controls">
+    <button id="cameraBtn" disabled>カメラを開始</button>
+    <label class="file">動画ファイルを選ぶ<input id="fileInput" type="file" accept="video/*" disabled></label>
+    <label>測る腕
+      <select id="sideSelect">
+        <option value="left">左腕（本人から見て）</option>
+        <option value="right">右腕（本人から見て）</option>
+      </select>
+    </label>
+    <button id="recordBtn" disabled>● 記録する</button>
+    <button id="saveBtn" disabled>CSVで保存</button>
+    <span id="recordCount" class="muted"></span>
+  </section>
+
+  <p id="status" class="status">読み込み中…</p>
+
+  <section class="stage">
+    <video id="video" playsinline muted></video>
+    <canvas id="overlay"></canvas>
+  </section>
+
+  <section class="readout">
+    <div class="meter elbow"><span>肘</span><b id="v-elbow">—</b><small>伸ばすと約180°</small></div>
+    <div class="meter shoulder"><span>肩</span><b id="v-shoulder">—</b><small>下ろすと0°に近く、上げるほど大きい</small></div>
+    <div class="meter wrist"><span>手首</span><b id="v-wrist">—</b><small>まっすぐで約180°（参考値）</small></div>
+  </section>
+
+  <section class="chart-box">
+    <h2>直近10秒の変化</h2>
+    <canvas id="chart"></canvas>
+  </section>
+</main>
+
+<footer class="muted">
+  姿勢推定：<a href="https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker" target="_blank" rel="noopener">MediaPipe Pose Landmarker</a>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
